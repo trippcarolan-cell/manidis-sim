@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Local previews and temp artifacts
+tmp-*/
+americacup-grid-preview/
+.vite-dev.out.log
+.vite-dev.err.log
+tmp-live-dev.out.txt
+tmp-live-dev.err.txt
+tmp-*.png
+tmp-*.txt
+*grid*.png
+*candidate*.png
+*prototype*.png
+*review*.png
+boat-preview-*.png
+grass-repeat-*.png
+pond-ring-*.png
+spacing-test-*.png
+terrain-contact-sheet.png
+src/assets/terrain_backup_pre_artifact_cleanup/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
