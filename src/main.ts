@@ -266,6 +266,17 @@ function findLargestFittingWordCount(
 
   return low;
 }
+function getRandomNextArticleIndex(currentIndex: number): number {
+  if (notebookArticles.length <= 1) {
+    return currentIndex;
+  }
+
+  const eligibleIndices = notebookArticles
+    .map((_article, index) => index)
+    .filter((index) => index !== currentIndex);
+  const nextChoice = Math.floor(Math.random() * eligibleIndices.length);
+  return eligibleIndices[nextChoice];
+}
 
 function updateNotebookArticle(pages: HTMLElement): void {
   const article = notebookArticles[activeNotebookArticleIndex];
@@ -501,14 +512,7 @@ function wireNotebookInteractions(): void {
   renderArticle();
 
   cycleButton.addEventListener('click', () => {
-    if (notebookArticles.length > 1) {
-      let nextIndex = activeNotebookArticleIndex;
-      while (nextIndex === activeNotebookArticleIndex) {
-        nextIndex = Math.floor(Math.random() * notebookArticles.length);
-      }
-      activeNotebookArticleIndex = nextIndex;
-    }
-
+    activeNotebookArticleIndex = getRandomNextArticleIndex(activeNotebookArticleIndex);
     renderArticle();
   });
 }
@@ -563,3 +567,5 @@ if (import.meta.hot) {
     destroyActiveResources();
   });
 }
+
+

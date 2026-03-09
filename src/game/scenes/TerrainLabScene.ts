@@ -517,21 +517,16 @@ export class TerrainLabScene extends Phaser.Scene {
     });
   }
 
-  private getLandingPulseCenter(tile: RenderedMapTile): Phaser.Math.Vector2 {
-    if (this.boat && this.boatTile === tile) {
-      const boatBottomY = this.boat.y + this.boat.displayHeight * (1 - this.boat.originY);
-      return new Phaser.Math.Vector2(this.boat.x, boatBottomY - this.gridSpacingY * 0.14);
-    }
-
-    return this.getTileSurfaceCenter(tile);
-  }
-
   private getTileSurfaceCenter(tile: RenderedMapTile): Phaser.Math.Vector2 {
     return new Phaser.Math.Vector2(tile.screenX, tile.screenY);
   }
+  private getLandingPulseCenter(tile: RenderedMapTile): Phaser.Math.Vector2 {
+    const center = this.getTileSurfaceCenter(tile);
+    return new Phaser.Math.Vector2(center.x + this.gridSpacingX * 0.5, center.y - this.gridSpacingY * 0.5);
+  }
 
   private getBoatPosition(tile: RenderedMapTile): Phaser.Math.Vector2 {
-    const center = this.getLandingPulseCenter(tile);
+    const center = this.getTileSurfaceCenter(tile);
     return new Phaser.Math.Vector2(center.x, center.y - this.gridSpacingY * 0.34);
   }
 
@@ -612,6 +607,9 @@ export class TerrainLabScene extends Phaser.Scene {
     ];
   }
 }
+
+
+
 
 
 
